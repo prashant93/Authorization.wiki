@@ -34,12 +34,14 @@ In Visual Studio 2015, create a standard MVC application and set authentication 
  
  ![SSL](https://github.com/prashant93/Authorization/blob/master/docs/image046.png)
 
-b.	Adding Authorization Framework
+****Adding Authorization Framework****
+
 To add it to the newly created project, add the following libraries:
-1.	Merilent.Authorization.dll
-2.	Entity Framework
-3.	Merilent.Logger
-4.	System.IdentityModel.Tokens.Jwt
+
+1. Merilent.Authorization.dll
+2. Entity Framework
+3. Merilent.Logger
+4. System.IdentityModel.Tokens.Jwt
 
 Configuring Authorization Framework Application
 Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
