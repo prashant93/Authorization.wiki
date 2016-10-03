@@ -29,10 +29,11 @@ e.g. metadata URL:
 https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
  
 
- ![Add metadata url](https://github.com/prashant93/Authorization/blob/master/docs/image045.png)!
+ ![Add metadata url](https://github.com/prashant93/Authorization/blob/master/docs/image045.png)
 
   You can switch the project now to SSL using the properties window:
  
+ ![SSL](https://github.com/prashant93/Authorization/blob/master/docs/image046.png)
 
 b.	Adding Authorization Framework
 To add it to the newly created project, add the following libraries:
