@@ -213,19 +213,31 @@ To add Authorization Framework to the newly created project, add the following l
    ![Create MVC App](https://github.com/prashant93/Authorization/blob/master/docs/image053.png)
 
 
-
-
+* **API service:**
  
+```c#
 
+using Merilent.Authorization;
+using System;
+using System.Security.Claims;
+using System.Threading;
+using System.Web;
+using System.Web.Http;
 
-b.	API service:
- 
+    public class ValueController : ApiController
+    {
+       [AuthorizeUser(Roles = "Admin")]
+        public string Get()
+        {
+            var identity = (ClaimsPrincipal)Thread.CurrentPrincipal;
 
+             var userName = identity.FindFirst(ClaimTypes.Name).Value;
 
+             return userName;        
+         }
+     }
 
-
-
-
+```
 
 c.	Configuring Authorization Framework Application
 Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
