@@ -210,6 +210,9 @@ To add Authorization Framework to the newly created project, add the following l
 
    ![Create MVC App](https://github.com/prashant93/Authorization/blob/master/docs/image052.png)
 
+   ![Create MVC App](https://github.com/prashant93/Authorization/blob/master/docs/image053.png)
+
+
 
 
  
