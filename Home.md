@@ -471,7 +471,7 @@ Now let’s go through Application roles configuration
   
     ![Create Roletable](https://github.com/prashant93/Authorization/blob/master/docs/image066.png)
 
- * Table tblPermission:
+* Table tblPermission:
 
  In this configure the all Roles for user or user Group for corresponding Application.
   
