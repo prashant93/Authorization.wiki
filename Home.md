@@ -453,19 +453,19 @@ Now let’s go through Application roles configuration
   
  ![Create Applicaitontable](https://github.com/prashant93/Authorization/blob/master/docs/image063.png)
  
- * Table tblGroup:
+* Table tblGroup:
 
  In this configure the AD group for assigning Roles.
 
    ![Create Grouptable](https://github.com/prashant93/Authorization/blob/master/docs/image064.png) 
 
- * Table tblUser:
+* Table tblUser:
 
   In this configure the AD user for assigning Roles.
   
    ![Create Usertable](https://github.com/prashant93/Authorization/blob/master/docs/image065.png)
  
- * Table tblRole:
+* Table tblRole:
 
   In this configure the all Roles for Application or service configured in tblApplication.
   
