@@ -350,7 +350,8 @@ To add Authorization Framework to the newly created project, add the following l
 
 Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
 
-** WCF service:**
+**WCF Service:**
+
 ```c#
 <system.serviceModel>
 <serviceHostingEnvironment aspNetCompatibilityEnabled="true">
