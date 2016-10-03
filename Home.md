@@ -125,7 +125,7 @@ protected void Application_PostAuthenticateRequest()
 {
   
  //Adding Application Roles to user
- ClaimsPrincipal currentPrincipal = ClaimsPrincipal.Current;
+ClaimsPrincipal currentPrincipal = ClaimsPrincipal.Current;
    
 Thread.CurrentPrincipal = RoleProvider.ApplicationRoles(currentPrincipal,  ConfigurationManager.AppSettings["ida:APIName"], ConfigurationManager.ConnectionStrings["connectionstringname"].ConnectionString);
    
@@ -137,14 +137,32 @@ HttpContext.Current.User = Thread.CurrentPrincipal;
 ```
 
  
+* **Role Authorization:**
 
-c.	Role Authorization:
 Now that we have authentication and some claims, we can start adding simple authorization rules.
 MVC has a built-in attribute called [Authorize] to require authenticated users, you could also use this attribute to annotate role membership requirements. We don’t recommend this approach.
-However, if you do choose to use [Authorize(Roles = "Admin")] be aware that sites can be thrown into an infinite redirection loop when the current user is authenticated, but does not belong to one of the roles or users you pass into the Authorize attribute. 
-This undesirable outcome occurs because the Authorize attribute will set the action’s result to 401 unauthorized when the user is authenticated, but not in one of the roles. That 401 result triggers a redirect to authenticate with ADFS server, which authenticates and then redirects the user back, and then the redirect loop begins. This behavior can be overcome by overriding the Authorize attribute’s method as follows, and then use the customized authorization attribute instead of what comes with MVC.
 
- 
+However, if you do choose to use [Authorize(Roles = "Admin")] be aware that sites can be thrown into an infinite redirection loop when the current user is authenticated, but does not belong to one of the roles or users you pass into the Authorize attribute.
+
+This undesirable outcome occurs because the Authorize attribute will set the action’s result to 401 unauthorized when the user is authenticated, but not in one of the roles. That 401 result triggers a redirect to authenticate with ADFS server, which authenticates and then redirects the user back, and then the redirect loop begins.
+
+This behavior can be overcome by overriding the Authorize attribute’s method as follows, and then use the customized authorization attribute instead of what comes with MVC.
+
+```c#
+using Merilent.Authorization;
+using System;
+using System.Web;
+using System.Web.Http;
+
+public class TestController : ApiController
+{
+   [AuthorizeUser(Roles = "Admin")]
+   public string Get()
+   {
+          return "Authorized User";
+   }
+ }
+```
 Follow the above steps to include authentication and authorization in your application having API and web as single application.
 d.	Part 2 Make API calls from the application:
 In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
