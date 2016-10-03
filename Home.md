@@ -22,7 +22,7 @@ In the first part we will create a simple MVC application and add authentication
 In Visual Studio 2015, create a standard MVC application and set authentication to 
 “Work and   School Accounts”.
 
- !docs/images/image044.png(Create App)!
+ !https://github.com/prashant93/Authorization/blob/master/docs/image044.png (Create App)!
 
 Select On-Premises and add metadata URL for ON-Premises Authority
 e.g. metadata URL: 
