@@ -34,9 +34,9 @@ In Visual Studio 2015, create a standard MVC application and set authentication 
  
  ![SSL](https://github.com/prashant93/Authorization/blob/master/docs/image046.png)
 
-****Adding Authorization Framework****
+**Adding Authorization Framework**
 
-To add it to the newly created project, add the following libraries:
+To add Authorization Framework to project, add the below libraries:
 
 1. Merilent.Authorization.dll
 2. Entity Framework
