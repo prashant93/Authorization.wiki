@@ -340,12 +340,65 @@ To add Authorization Framework to the newly created project, add the following l
 
    In Visual Studio 2015, create a standard WCF service application.
 
- ![Create MVC App](https://github.com/prashant93/Authorization/blob/master/docs/image069.png)
+ ![Create WCF service](https://github.com/prashant93/Authorization/blob/master/docs/image069.png)
  
 * **WCF service:**
+
+*** Configuring Authorization Framework Application**
+
+Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
+
+ ** WCF service:**
  
 ```c#
- 
+<system.serviceModel>
+<serviceHostingEnvironment aspNetCompatibilityEnabled="true">
+   <behaviors>
+      <serviceBehaviors>
+          <bearerTokenRequired connectionString ="Data Source=DatabaseServer;Initial Catalog=DataBaseName;
+                Integrated Security=true" providerName="System.Data.SqlClient" appName="ServiceName" 
+                metadataEndpoint="https://ADFSServerName/FederationMetadata/2007-06/FederationMetadata.xml"/>
+        </behavior>
+      </serviceBehaviors>
+    </behaviors>
+    <extensions>
+      <behaviorExtensions>
+      <add name="bearerTokenRequired" type="Merilent.Authorization.BearerTokenExtensionElement, Merilent.Authorization" />
+      </behaviorExtensions>
+    </extensions>
+</system.serviceModel>
+```
+
+ ** WCF Client:**
+
+```c#
+<connectionStrings>
+  <add name="ConnectionName" connectionString="DataBaseName"providerName="System.Data.SqlClient"/>
+ </connectionStrings>
+
+  <appSettings>
+    <add key="ida:ADFSMetadata" value="https://AdfsServer/FederationMetadata/2007-06/FederationMetadata.xml"/>
+    <add key="ida:Wtrealm" value="RelyingPartyURL"/>
+  </appSettings>
+
+ <behaviors>
+      <endpointBehaviors>
+        <behavior>
+          <customInspector connectionString ="Data Source=DatabaseServer;Initial Cata-log=DataBaseName;
+                  Integrated Security=true" providerName="System.Data.SqlClient" appName="WCFserviceName"
+                metadataEndpoint="https://ADfsServer/FederationMetadata/2007-06/FederationMetadata.xml" />
+        </behavior>
+      </endpointBehaviors>
+    </behaviors>
+    <extensions>
+      <behaviorExtensions>
+       <add name="customInspector" type="Merilent.Authorization.ClientBehaviorExtensionElement, Merilent.Authorization" />
+      </behaviorExtensions>
+    </extensions>
+```
+**Authorize user on WCF service:**
+
+```c#
 using System.Security.Permissions;
 using System.Linq;
 using System.Security.Claims;
@@ -370,16 +423,20 @@ public class Service : IService
 }
 ```
 
-c.	Configuring Authorization Framework Application
-Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
-  WCF service:
- 
+* **Make WCF service Call from WCF client:**
 
-  WCF Client:
- 
+```c#
 
-d.	Make WCF service Call from WCF client:
- 
+    public class WCFServiceCaller
+    {
+       public string GetServiceData()
+        {
+	  Service1Client client = new Service1Client();
+          String s = client.GetData();
+          return s;
+        }
+    }
+```
 
 
 
@@ -387,29 +444,38 @@ d.	Make WCF service Call from WCF client:
 ### Roles Configuration
 
 Now let’s go through Application roles configuration
-a.	Table tblApplication:
- In this configure application and service using Authorization framework.
 
- 
-b.	Table tblGroup:
-In this configure the AD group for assigning Roles.
- 
-c.	Table tblUser:
-In this configure the AD user for assigning Roles.
+* Table tblApplication:
 
- 
-d.	Table tblRole:
-In this configure the all Roles for Application or service configured in tblApplication.
-
- 
-
-
-
-e.	Table tblPermission:
-In this configure the all Roles for user or user Group for corresponding Application.
+ In this configure your application and service using Authorization framework.
   
-
-Relation of all Tables:
+ ![Create Applicaitontable](https://github.com/prashant93/Authorization/blob/master/docs/image063.png)
  
+ * Table tblGroup:
 
+ In this configure the AD group for assigning Roles.
+
+   ![Create Grouptable](https://github.com/prashant93/Authorization/blob/master/docs/image064.png) 
+
+ * Table tblUser:
+
+  In this configure the AD user for assigning Roles.
+  
+   ![Create Usertable](https://github.com/prashant93/Authorization/blob/master/docs/image065.png)
+ 
+ * Table tblRole:
+
+  In this configure the all Roles for Application or service configured in tblApplication.
+  
+    ![Create Roletable](https://github.com/prashant93/Authorization/blob/master/docs/image066.png)
+
+* Table tblPermission:
+
+ In this configure the all Roles for user or user Group for corresponding Application.
+  
+  ![Create Permissiontable](https://github.com/prashant93/Authorization/blob/master/docs/image067.png)
+
+**Relation of all Tables:**
+ 
+  ![Create RelationDiagram](https://github.com/prashant93/Authorization/blob/master/docs/image068.png)
 
