@@ -22,14 +22,14 @@ In the first part we will create a simple MVC application and add authentication
 In Visual Studio 2015, create a standard MVC application and set authentication to 
 “Work and   School Accounts”.
 
- ![]https://github.com/prashant93/Authorization/blob/master/docs/image044.png (Create App)!
+ ![Create MVC App](https://github.com/prashant93/Authorization/blob/master/docs/image044.png)!
 
 Select On-Premises and add metadata URL for ON-Premises Authority
 e.g. metadata URL: 
 https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
  
 
-
+ ![Add metadata url](https://github.com/prashant93/Authorization/blob/master/docs/image045.png)!
 
   You can switch the project now to SSL using the properties window:
  
