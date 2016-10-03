@@ -214,9 +214,10 @@ To add Authorization Framework to the newly created project, add the following l
 
 
 * **API service:**
- 
-```c#
 
+  Decorate your API Controller with Auhtorize Framework Authorize attirbute i.e. [AuhtorizeUser(Roles ="Admin")]
+
+```c#
 using Merilent.Authorization;
 using System;
 using System.Security.Claims;
@@ -236,13 +237,38 @@ using System.Web.Http;
              return userName;        
          }
      }
-
 ```
 
-c.	Configuring Authorization Framework Application
+* **Configuring Authorization Framework Application**
+
 Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
-On Client side have add additional configuration for API make this is for generation JWT token for API service.
- Authorization Framework will get Secret key for API service from Database.
+
+On API
+```c#
+<connectionStrings>
+  <add name="ConnectionName" connectionString="DataBaseName"providerName="System.Data.SqlClient"/>
+</connectionStrings>
+
+<appSettings>
+  <add key="ida:ADFSMetadata" value="https://AdfsServer/FederationMetadata/2007-06/FederationMetadata.xml"/>
+  <add key="ida:Wtrealm" value="RelyingPartyURL"/>
+  <add key="ida:APIName" value="ApiName" />
+</appSettings>
+
+```
+On Client 
+
+```c#
+ <connectionStrings>
+  <add name="ConnectionName" connectionString="DataBaseName"providerName="System.Data.SqlClient"/>
+ </connectionStrings>
+
+<appSettings>
+  <add key="ida:ADFSMetadata" value="https://AdfsServer/FederationMetadata/2007-06/FederationMetadata.xml"/>
+  <add key="ida:APIName" value="ApiName" />
+</appSetting
+```
+ApiName on Client is by Authorization Framework to get Secret key for API service configured in Database. So, the generated token is only be used for the Api configured on client.
  
 
 
