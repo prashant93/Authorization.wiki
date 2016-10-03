@@ -34,7 +34,7 @@ In Visual Studio 2015, create a standard MVC application and set authentication 
  
  ![SSL](https://github.com/prashant93/Authorization/blob/master/docs/image046.png)
 
-**Adding Authorization Framework**
+* **Adding Authorization Framework**
 
 To add Authorization Framework to project, add the below libraries:
 
@@ -43,11 +43,11 @@ To add Authorization Framework to project, add the below libraries:
 3. Merilent.Logger
 4. System.IdentityModel.Tokens.Jwt
 
-Configuring Authorization Framework Application
-Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
+* **Configuring Authorization Framework Application**
+
+Authorization Framework needs some information of ADFS and Application, this can be simply supplied using web.config
  
-  
-Adding Startup
+  Adding Startup
 Authorization Framework is configured in the startup class. Here we provide information about the clients, users, scopes, the signing certificate and some other configuration options.
 Go to App_Start folder and select Startup.Auth.cs:
 Add this for saving user token in session
