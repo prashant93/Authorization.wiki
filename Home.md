@@ -107,8 +107,36 @@ namespace ClaimeAwareAPP_API
 
 
 
-Adding Global configuration:
+**Adding Global configuration:**
+
 Adding Application role to user context:
+
+```c#
+ using Merilent.Authorization;
+using System.Configuration;
+using System.Security.Claims;
+using System.Threading;
+using System.Web;
+using System.Web.Http;
+using System.Web.Mvc;
+
+
+protected void Application_PostAuthenticateRequest()
+{
+  
+ //Adding Application Roles to user
+
+ ClaimsPrincipal currentPrincipal = ClaimsPrincipal.Current;
+   
+ Thread.CurrentPrincipal = RoleProvider.ApplicationRoles(currentPrincipal,    ConfigurationManager.AppSettings["ida:APIName"],      ConfigurationManager.ConnectionStrings["connectionstringname"].ConnectionString);
+    
+HttpContext.Current.User = Thread.CurrentPrincipal;
+                
+} 
+
+
+```
+
  
 
 c.	Role Authorization:
