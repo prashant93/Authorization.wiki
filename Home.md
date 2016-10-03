@@ -6,7 +6,8 @@ While historically the solution to that problem has been either Windows authenti
 
 Authorization Framework supports WebAPI and WCF authorization.
 
-### Scenario 1
+### APP and API in same Project
+
 This walkthrough will help to integrate Authorization Framework in application.
 The walkthrough is split in 2 parts:
 
@@ -194,7 +195,7 @@ Now that we have an JWT token of authenticated, we can include the call to the A
 If user is not authenticated will redirect to authentication or if not authorized will give unauthorized message.
 
 
-### Scenario 2
+### Web APP to API call
 
 This walkthrough will help to integrate Authorization Framework in MVC application.
 
@@ -326,7 +327,7 @@ using System.Web.Http;
       }
     }
  ```
-* **Scenario 3**
+* **Wcf Client to Wcf Service**
 
 This walkthrough will help to integrate Authorization Framework in WCF service application.
 
