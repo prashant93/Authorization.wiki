@@ -59,12 +59,49 @@ Authorization Framework needs some information of ADFS and Application, this can
 </appSettings>
 ```
 
-  Adding Startup
-Authorization Framework is configured in the startup class. Here we provide information about the clients, users, scopes, the signing certificate and some other configuration options.
-Go to App_Start folder and select Startup.Auth.cs:
-Add this for saving user token in session
+**Adding Startup**
 
- 
+Authorization Framework is configured in the startup class. Here we provide information about the clients, users, scopes, the signing certificate and some other configuration options.
+
+Go to App_Start folder and select Startup.Auth.cs and add the below code for saving user token in session
+
+```c#
+using Microsoft.Owin.Security;
+using Microsoft.Owin.Security.Cookies;
+using Microsoft.Owin.Security.WsFederation;
+using Owin;
+using System.Configuration;
+
+namespace ClaimeAwareAPP_API
+{
+    public partial class Startup
+    {
+      private static string realm = ConfigurationManager.AppSettings["ida:Wtrealm"];
+        private static string adfsMetadata = ConfigurationManager.AppSettings["ida:ADFSMetadata"];
+
+        public void ConfigureAuth(IAppBuilder app)
+        {
+          app.SetDefaultSignInAsAuthenticationType(CookieAuthenticationDefaults.AuthenticationType);
+
+            app.UseCookieAuthentication(new CookieAuthenticationOptions()
+
+            );
+
+            app.UseWsFederationAuthentication(
+                new WsFederationAuthenticationOptions
+                {
+                    Wtrealm = realm,
+                    MetadataAddress = adfsMetadata,
+                    TokenValidationParameters = new System.IdentityModel.Tokens.TokenValidationParameters()
+                    {
+                        SaveSigninToken = true
+                    }
+                });
+        }
+    }
+}
+
+```
 
 
 
