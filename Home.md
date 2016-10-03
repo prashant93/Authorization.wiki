@@ -293,7 +293,7 @@ using System.Configuration;
 
 * **Make API Call:  Now call API service from Client.**
  ```c#
-  using Merilent.Authorization;
+using Merilent.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Web;
@@ -325,8 +325,6 @@ using System.Web.Http;
             return "false";    
       }
     }
-
-
  ```
 7.3.3	Scenario 3
 This walkthrough will help to integrate Authorization Framework in WCF service application.
