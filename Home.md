@@ -327,7 +327,7 @@ using System.Web.Http;
       }
     }
  ```
-* **### 3. Wcf Client to Wcf Service**
+**### 3. Wcf Client to Wcf Service**
 
 This walkthrough will help to integrate Authorization Framework in WCF service application.
 
@@ -345,12 +345,11 @@ To add Authorization Framework to the newly created project, add the following l
  
 * **WCF service:**
 
-*  ** Configuring Authorization Framework Application**
+* **Configuring Authorization Framework Application**
 
 Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
 
 ** WCF service:**
- 
 ```c#
 <system.serviceModel>
 <serviceHostingEnvironment aspNetCompatibilityEnabled="true">
@@ -470,7 +469,7 @@ Now let’s go through Application roles configuration
   
     ![Create Roletable](https://github.com/prashant93/Authorization/blob/master/docs/image066.png)
 
-* Table tblPermission:
+ * Table tblPermission:
 
  In this configure the all Roles for user or user Group for corresponding Application.
   
