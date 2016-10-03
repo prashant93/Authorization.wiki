@@ -47,6 +47,18 @@ To add Authorization Framework to project, add the below libraries:
 
 Authorization Framework needs some information of ADFS and Application, this can be simply supplied using web.config
  
+``` c# 
+<connectionStrings>
+  <add name="ConnectionName" connectionString="Data Source=DatabaseServer;Initial Catalog=DatabaseName;
+    Integrated Security=true"providerName="System.Data.SqlClient"/>
+ </connectionStrings>
+
+<appSettings>
+ <add key="ida:ADFSMetadata" value="https://AdfsServer/FederationMetadata/2007-06/FederationMetadata.xml"/>
+ <add key="ida:Wtrealm" value="RelyingPartyURL"/>
+</appSettings>
+```
+
   Adding Startup
 Authorization Framework is configured in the startup class. Here we provide information about the clients, users, scopes, the signing certificate and some other configuration options.
 Go to App_Start folder and select Startup.Auth.cs:
