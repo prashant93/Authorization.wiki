@@ -291,8 +291,43 @@ using System.Configuration;
     }
 ```
 
-d.	Make API Call:  Now call API service from Client API.
- 
+* **Make API Call:  Now call API service from Client.**
+ ```c#
+  using Merilent.Authorization;
+using System;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.Http;
+
+     [AuthorizeUser(Roles = "Admin")]
+    public class TestController : ApiController
+    { 
+        public string Get()
+        {
+ 		//Getting Token from Client                         
+          var token = TokenGenerationHandler.GetToken(
+                        ConfigurationManager.ConnectionStrings["AuthorizationConnection"].ConnectionString,
+                        ConfigurationManager.AppSettings["ida:APIName"],
+                        ConfigurationManager.AppSettings["ida:ADFSMetadata"]);
+
+            HttpClient client = new HttpClient();
+
+            client.BaseAddress = new Uri("https://localhost:44377/");
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",token );
+
+            HttpResponseMessage response = client.GetAsync("api/value/").Result;
+            if (response.IsSuccessStatusCode)
+            {
+                return response.Content.ReadAsAsync<string>().Result;
+            }
+
+            return "false";    
+      }
+    }
+
+
+ ```
 7.3.3	Scenario 3
 This walkthrough will help to integrate Authorization Framework in WCF service application.
 To add Authorization Framework to the newly created project, add the following libraries:
