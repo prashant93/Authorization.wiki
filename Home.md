@@ -327,15 +327,16 @@ using System.Web.Http;
       }
     }
  ```
-**### 3. Wcf Client to Wcf Service**
+### 3. Wcf Client to Wcf Service
 
 This walkthrough will help to integrate Authorization Framework in WCF service application.
 
 To add Authorization Framework to the newly created project, add the following libraries:
-    1.	Merilent.Authorization.dll
-    2.	Entity Framework
-    3.	Merilent.Logger
-    4.	System.IdentityModel.Tokens.Jwt
+
+   	1. Merilent.Authorization.dll
+    	2. Entity Framework
+    	3. Merilent.Logger
+    	4. System.IdentityModel.Tokens.Jwt
 
 * **Create a WCF service:**
 
