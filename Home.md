@@ -268,18 +268,29 @@ On Client
   <add key="ida:APIName" value="ApiName" />
 </appSetting
 ```
-ApiName on Client is by Authorization Framework to get Secret key for API service configured in Database. So, the generated token is only be used for the Api configured on client.
+ApiName configuration on Client is used to get Secret configured in Database. So, the generated token is only be used by the Api configured on client this makes sure that other api cannot use the generated token.
  
+* **Adding Global configuration:**
 
-
-
-
-
-
-
-Adding Global configuration:
-Add global Message Handlers for Validation on JWT token.
+Add global Message Handlers for Validation of JWT token on API.
  
+```c#
+using Merilent.Authorization;
+using System.Configuration;
+
+    public class WebApiApplication : System.Web.HttpApplication
+    {
+        protected void Application_Start()
+        {
+           GlobalConfiguration.Configuration.MessageHandlers.Add(newTokenValidationHandler(
+                      ConfigurationManager.ConnectionStrings["ConnectionstringName"].ConnectionString,
+                      ConfigurationManager.AppSettings["ida:APIName"],
+                      ConfigurationManager.AppSettings["ida:ADFSMetadata"]));
+
+        }
+    }
+```
+
 d.	Make API Call:  Now call API service from Client API.
  
 7.3.3	Scenario 3
