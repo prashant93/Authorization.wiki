@@ -112,7 +112,7 @@ namespace ClaimeAwareAPP_API
 Adding Application role to user context:
 
 ```c#
- using Merilent.Authorization;
+using Merilent.Authorization;
 using System.Configuration;
 using System.Security.Claims;
 using System.Threading;
@@ -125,11 +125,10 @@ protected void Application_PostAuthenticateRequest()
 {
   
  //Adding Application Roles to user
-
  ClaimsPrincipal currentPrincipal = ClaimsPrincipal.Current;
    
- Thread.CurrentPrincipal = RoleProvider.ApplicationRoles(currentPrincipal,    ConfigurationManager.AppSettings["ida:APIName"],      ConfigurationManager.ConnectionStrings["connectionstringname"].ConnectionString);
-    
+Thread.CurrentPrincipal = RoleProvider.ApplicationRoles(currentPrincipal,  ConfigurationManager.AppSettings["ida:APIName"], ConfigurationManager.ConnectionStrings["connectionstringname"].ConnectionString);
+   
 HttpContext.Current.User = Thread.CurrentPrincipal;
                 
 } 
