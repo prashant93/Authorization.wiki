@@ -164,12 +164,32 @@ public class TestController : ApiController
  }
 ```
 Follow the above steps to include authentication and authorization in your application having API and web as single application.
-d.	Part 2 Make API calls from the application:
-In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
-As Web app using angular or ajax to call API and both API and Web app are in same project, JWT token created for authenticated user exist in session.
-e.	Calling the API
-Now that we have an JWT token, we can include the call to the API:
 
+* **Part 2 Make API calls from the application:**
+
+In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
+
+As Web app using angular or ajax to call API and both API and Web app are in same project, JWT token created for authenticated user exist in session.
+
+* **Calling the API**
+
+Now that we have an JWT token of authenticated, we can include the call to the API:
+
+```c#
+
+  var mainApp = angular.module("app", []);
+  mainApp.controller('appController', function ($scope, $http) {
+
+    $http({ method: 'GET', 
+      dataType: 'json', 
+      url: 'https://localhost:44319/api/test/' })
+      .success(function (response) {
+          $scope.applications = response;
+         })
+       .error(function (error) {
+          $scope.applications = error;
+       })
+```
  
 If user is not authenticated will redirect to authentication or if not authorized will give unauthorized message.
 
