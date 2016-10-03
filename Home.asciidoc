@@ -1,0 +1,184 @@
+
+# Authorization Framework Usage
+
+Nearly every application deals with data and resources that need to be protected. Implementing secure authentication and authorization is therefore an essential requirement in most cases.
+While historically the solution to that problem has been either Windows authentication or username/password, this might not hold true anymore. In the distributed and mobile application landscape, passwords have become an anti-pattern, and single sign-on, security token services and federation are the prevalent technologies to achieve a seamless security experience for your users.
+
+Authorization Framework supports WebAPI and WCF authorization.
+
+### Scenario 1
+This walkthrough will help to integrate Authorization Framework in application.
+The walkthrough is split in 2 parts:
+
+* 	Authentication.
+* 	Make API calls from the application.
+a.	Part 1 - Authentication 
+In the first part we will create a simple MVC application and add authentication via ADFS to it. Then we will have a closer look authorization and integration of Authorization Framework.
+•	Create the web application
+In Visual Studio 2015, create a standard MVC application and set authentication to 
+“Work and   School Accounts”.
+
+ 
+
+Select On-Premises and add metadata URL for ON-Premises Authority
+e.g. metadata URL: 
+https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
+ 
+
+
+
+  You can switch the project now to SSL using the properties window:
+ 
+
+b.	Adding Authorization Framework
+To add it to the newly created project, add the following libraries:
+1.	Merilent.Authorization.dll
+2.	Entity Framework
+3.	Merilent.Logger
+4.	System.IdentityModel.Tokens.Jwt
+
+Configuring Authorization Framework Application
+Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
+ 
+  
+Adding Startup
+Authorization Framework is configured in the startup class. Here we provide information about the clients, users, scopes, the signing certificate and some other configuration options.
+Go to App_Start folder and select Startup.Auth.cs:
+Add this for saving user token in session
+
+ 
+
+
+
+
+
+Adding Global configuration:
+Adding Application role to user context:
+ 
+
+c.	Role Authorization:
+Now that we have authentication and some claims, we can start adding simple authorization rules.
+MVC has a built-in attribute called [Authorize] to require authenticated users, you could also use this attribute to annotate role membership requirements. We don’t recommend this approach.
+However, if you do choose to use [Authorize(Roles = "Admin")] be aware that sites can be thrown into an infinite redirection loop when the current user is authenticated, but does not belong to one of the roles or users you pass into the Authorize attribute. 
+This undesirable outcome occurs because the Authorize attribute will set the action’s result to 401 unauthorized when the user is authenticated, but not in one of the roles. That 401 result triggers a redirect to authenticate with ADFS server, which authenticates and then redirects the user back, and then the redirect loop begins. This behavior can be overcome by overriding the Authorize attribute’s method as follows, and then use the customized authorization attribute instead of what comes with MVC.
+
+ 
+Follow the above steps to include authentication and authorization in your application having API and web as single application.
+d.	Part 2 Make API calls from the application:
+In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
+As Web app using angular or ajax to call API and both API and Web app are in same project, JWT token created for authenticated user exist in session.
+e.	Calling the API
+Now that we have an JWT token, we can include the call to the API:
+
+ 
+If user is not authenticated will redirect to authentication or if not authorized will give unauthorized message.
+
+
+### Scenario 2
+
+This walkthrough will help to integrate Authorization Framework in MVC application.
+To add Authorization Framework to the newly created project, add the following libraries:
+1.	Merilent.Authorization.dll
+2.	Entity Framework
+3.	Merilent.Logger
+4.	System.IdentityModel.Tokens.Jwt
+
+a.	Create a API service:
+	In Visual Studio 2015, create a standard MVC API and select no authentication.
+
+ 
+
+
+
+ 
+
+
+b.	API service:
+ 
+
+
+
+
+
+
+
+c.	Configuring Authorization Framework Application
+Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
+On Client side have add additional configuration for API make this is for generation JWT token for API service.
+ Authorization Framework will get Secret key for API service from Database.
+ 
+
+
+
+
+
+
+
+Adding Global configuration:
+Add global Message Handlers for Validation on JWT token.
+ 
+d.	Make API Call:  Now call API service from Client API.
+ 
+7.3.3	Scenario 3
+This walkthrough will help to integrate Authorization Framework in WCF service application.
+To add Authorization Framework to the newly created project, add the following libraries:
+1.	Merilent.Authorization.dll
+2.	Entity Framework
+3.	Merilent.Logger
+4.	System.IdentityModel.Tokens.Jwt
+
+a.	Create a WCF service:
+In Visual Studio 2015, create a standard WCF service application.
+
+
+ 
+
+
+
+
+
+b.	WCF service:
+ 
+c.	Configuring Authorization Framework Application
+Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
+  WCF service:
+ 
+
+  WCF Client:
+ 
+
+d.	Make WCF service Call from WCF client:
+ 
+
+
+
+
+### Roles Configuration
+
+Now let’s go through Application roles configuration
+a.	Table tblApplication:
+ In this configure application and service using Authorization framework.
+
+ 
+b.	Table tblGroup:
+In this configure the AD group for assigning Roles.
+ 
+c.	Table tblUser:
+In this configure the AD user for assigning Roles.
+
+ 
+d.	Table tblRole:
+In this configure the all Roles for Application or service configured in tblApplication.
+
+ 
+
+
+
+e.	Table tblPermission:
+In this configure the all Roles for user or user Group for corresponding Application.
+  
+
+Relation of all Tables:
+ 
+
+
