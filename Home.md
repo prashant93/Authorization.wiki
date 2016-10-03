@@ -197,7 +197,9 @@ If user is not authenticated will redirect to authentication or if not authorize
 ### Scenario 2
 
 This walkthrough will help to integrate Authorization Framework in MVC application.
+
 To add Authorization Framework to the newly created project, add the following libraries:
+
 1.	Merilent.Authorization.dll
 2.	Entity Framework
 3.	Merilent.Logger
