@@ -326,26 +326,50 @@ using System.Web.Http;
       }
     }
  ```
-7.3.3	Scenario 3
+* **Scenario 3**
+
 This walkthrough will help to integrate Authorization Framework in WCF service application.
+
 To add Authorization Framework to the newly created project, add the following libraries:
-1.	Merilent.Authorization.dll
-2.	Entity Framework
-3.	Merilent.Logger
-4.	System.IdentityModel.Tokens.Jwt
+    1.	Merilent.Authorization.dll
+    2.	Entity Framework
+    3.	Merilent.Logger
+    4.	System.IdentityModel.Tokens.Jwt
 
-a.	Create a WCF service:
-In Visual Studio 2015, create a standard WCF service application.
+* **Create a WCF service:**
 
+   In Visual Studio 2015, create a standard WCF service application.
 
+ ![Create MVC App](https://github.com/prashant93/Authorization/blob/master/docs/image069.png)
  
-
-
-
-
-
-b.	WCF service:
+* **WCF service:**
  
+```c#
+ 
+using System.Security.Permissions;
+using System.Linq;
+using System.Security.Claims;
+using System.Threading;
+using System.Security;
+
+public class Service : IService
+{
+    [PrincipalPermission(SecurityAction.Demand, Role = "Admin")]    
+     public string GetData()
+     {
+             var user = HttpContext.Current.User.Identity;
+
+             var identity = (ClaimsPrincipal)Thread.CurrentPrincipal;
+           
+             var name = identity.Claims
+                                .Where(c => c.Type == ClaimTypes.Name)
+                                .Select(c => c.Value).First();
+
+                return string.Format("You Name is: {0}", name);
+      }
+}
+```
+
 c.	Configuring Authorization Framework Application
 Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
   WCF service:
